@@ -19,13 +19,17 @@ The **IoT Radar System** is an embedded systems project built using an ESP32, HC
 
 The servo rotates the ultrasonic sensor across a 180° field of view. The sensor measures the distance of nearby objects, while the ESP32 processes the readings and displays detected positions on the OLED screen.
 
-This project demonstrates the practical use of embedded programming, ultrasonic sensing, servo control, and real-time visualization.
+This project demonstrates embedded programming, ultrasonic sensing, servo control, and real-time visualization.
+
+## 🖼️ Project Preview
+
+<p align="center">
+  <img src="imgs/DIY%20Ultrasonic%20Radar%20Workbench.png" alt="DIY Ultrasonic Radar Workbench" width="650"/>
+</p>
 
 ## 🎥 Project Demo
 
-Check out the project in action:
-
-📹 [Watch the IoT Radar System Demo](imgs/radar%20video.mp4)
+📹 **[Watch the IoT Radar System Demo](imgs/radar%20video.mp4)**
 
 ## ✨ Features
 
@@ -70,7 +74,7 @@ Check out the project in action:
 
 ## 📚 Required Libraries
 
-Install these libraries through the Arduino IDE Library Manager:
+Install these libraries through Arduino IDE Library Manager:
 
 1. `ESP32Servo`
 2. `Adafruit GFX Library`
@@ -88,17 +92,15 @@ git clone https://github.com/agarwalajay716/IoT-Radar-System.git
 
 ### 2. Open the Project
 
-Navigate to the project directory and open:
+Navigate to the project directory and open the Arduino source file inside the `src/` folder.
 
 ```text
-src/IoT_Radar_System.ino
+src/
 ```
-
-Open the `.ino` file using Arduino IDE.
 
 ### 3. Install Required Libraries
 
-Install all the libraries listed in the Required Libraries section using the Arduino IDE Library Manager.
+Install all the libraries listed in the Required Libraries section using Arduino IDE Library Manager.
 
 ### 4. Connect the Hardware
 
@@ -112,7 +114,7 @@ Connect the ESP32, HC-SR04 sensor, servo motor, and OLED display according to th
 
 ### 6. Upload the Code
 
-Click **Upload** in Arduino IDE and wait for the compilation and upload process to complete.
+Click **Upload** in Arduino IDE and wait for compilation and upload to complete.
 
 ### 7. Start Scanning
 
@@ -135,8 +137,6 @@ The OLED display will show the radar visualization as the sensor scans its surro
 | Programming Language | C++ |
 
 ## 🧠 How It Works
-
-The system follows a continuous scanning process:
 
 1. The ESP32 initializes the sensor, servo motor, and OLED display.
 2. The servo moves the ultrasonic sensor to the current scanning angle.
@@ -200,8 +200,6 @@ flowchart TD
 
 ### 🎯 Object Detection Logic
 
-The system checks whether the measured distance falls within the configured detection range.
-
 ```mermaid
 flowchart TD
     A([Ultrasonic Reading]) --> B[Calculate Distance]
@@ -231,29 +229,33 @@ flowchart LR
 
 ## 📂 Project Structure
 
-The repository is organized as follows:
-
 ```text
 IoT-Radar-System/
 │
 ├── docs/
 │
 ├── imgs/
+│   ├── DIY Ultrasonic Radar Workbench.png
 │   └── radar video.mp4
 │
 ├── src/
-│   └── IoT_Radar_System.ino
+│   └── Arduino source code
 │
 ├── .gitignore
 ├── LICENSE
 └── README.md
 ```
 
-- **docs/** – Project documentation.
-- **imgs/** – Project media and demonstration video.
-- **src/** – Main Arduino source code.
-- **LICENSE** – MIT License information.
-- **README.md** – Project overview and instructions.
+### 📁 Folder Description
+
+| File / Folder | Description |
+|---|---|
+| `docs/` | Project documentation |
+| `imgs/` | Project images and demonstration video |
+| `src/` | Arduino source code |
+| `.gitignore` | Git ignored files |
+| `LICENSE` | MIT License |
+| `README.md` | Project documentation |
 
 ## 🔧 Troubleshooting
 
