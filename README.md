@@ -219,7 +219,7 @@ See the `LICENSE` file for more information.
 
 **Your Name**
 
-GitHub: [@YOUR_USERNAME](https://github.com/YOUR_USERNAME)
+GitHub: agarwaljay716
 
 ---
 
