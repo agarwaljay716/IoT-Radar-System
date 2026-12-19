@@ -8,30 +8,36 @@
 </p>
 
 <p align="center">
-  A compact ultrasonic radar system built using ESP32, servo motor, HC-SR04 ultrasonic sensor, and OLED display.
+  An ESP32-based ultrasonic radar system that detects nearby objects and displays their positions through a real-time OLED radar interface.
 </p>
 
 ---
 
 ## 🌟 Overview
 
-The **IoT Radar System** is an embedded systems project that detects nearby objects using ultrasonic waves and represents their positions on an OLED display.
+The **IoT Radar System** is an embedded systems project built using an ESP32, HC-SR04 ultrasonic sensor, servo motor, and SSD1306 OLED display.
 
-A servo motor rotates the ultrasonic sensor across a 180° field of view, continuously measuring distances and displaying detected objects in a radar-style interface.
+The servo rotates the ultrasonic sensor across a 180° field of view. The sensor measures the distance of nearby objects, while the ESP32 processes the readings and displays detected positions on the OLED screen.
 
-Designed as a beginner-friendly IoT and embedded systems prototype.
+This project demonstrates the practical use of embedded programming, ultrasonic sensing, servo control, and real-time visualization.
+
+## 🎥 Project Demo
+
+Check out the project in action:
+
+📹 [Watch the IoT Radar System Demo](imgs/radar%20video.mp4)
 
 ## ✨ Features
 
-- 🔄 180° servo-based scanning
+- 🔄 Automatic 180° servo-based scanning
 - 📡 Ultrasonic object detection
 - 📏 Detection range: 2.5 cm – 15 cm
 - 🖥️ Real-time OLED radar visualization
 - 🎯 Angle-based object detection
 - ⚡ ESP32-based processing
-- 🔁 Continuous automatic scanning
-- 💻 Serial Monitor distance readings
-- 🔌 Compact and low-cost hardware
+- 🔁 Continuous back-and-forth scanning
+- 💻 Live distance readings through Serial Monitor
+- 🔌 Compact and low-cost hardware setup
 
 ## 🧰 Components Required
 
@@ -41,7 +47,7 @@ Designed as a beginner-friendly IoT and embedded systems prototype.
 | HC-SR04 Ultrasonic Sensor | 1 |
 | Servo Motor (180°) | 1 |
 | SSD1306 OLED Display (128×64) | 1 |
-| Resistors for voltage divider | 2 |
+| Resistors for Voltage Divider | 2 |
 | Breadboard | 1 |
 | Jumper Wires | As required |
 | External 5V Servo Supply | 1 |
@@ -58,13 +64,13 @@ Designed as a beginner-friendly IoT and embedded systems prototype.
 | OLED | VCC | 3.3V |
 | OLED | GND | GND |
 
-⚠️ **Important:** The HC-SR04 ECHO output is 5V. Use a voltage divider to reduce it to a safe 3.3V logic level before connecting it to the ESP32.
+⚠️ **Important:** The HC-SR04 ECHO pin outputs 5V. Use a voltage divider to reduce the signal to approximately 3.3V before connecting it to the ESP32.
 
-⚡ Power the servo using a suitable external 5V supply. Connect its ground to ESP32 GND.
+⚡ Power the servo using a suitable external 5V supply. Connect the external supply's GND to ESP32 GND to establish a common ground.
 
 ## 📚 Required Libraries
 
-Install these libraries using Arduino IDE Library Manager:
+Install these libraries through the Arduino IDE Library Manager:
 
 1. `ESP32Servo`
 2. `Adafruit GFX Library`
@@ -74,131 +80,127 @@ The `Wire` library is included with the ESP32 Arduino core.
 
 ## 🚀 Getting Started
 
-### 1️⃣ Clone the Repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/IoT-Radar-System.git
+git clone https://github.com/agarwalajay716/IoT-Radar-System.git
 ```
 
-### 2️⃣ Open the Project
+### 2. Open the Project
 
-Open the project folder and locate:
+Navigate to the project directory and open:
 
 ```text
 src/IoT_Radar_System.ino
 ```
 
-Open it using Arduino IDE.
+Open the `.ino` file using Arduino IDE.
 
-### 3️⃣ Install Libraries
+### 3. Install Required Libraries
 
-Install all required libraries through Arduino IDE Library Manager.
+Install all the libraries listed in the Required Libraries section using the Arduino IDE Library Manager.
 
-### 4️⃣ Connect the Hardware
+### 4. Connect the Hardware
 
-Follow the circuit connections listed above.
+Connect the ESP32, HC-SR04 sensor, servo motor, and OLED display according to the circuit connections above.
 
-### 5️⃣ Select Your Board
-
-In Arduino IDE:
+### 5. Configure Arduino IDE
 
 - Board: ESP32 Dev Module
 - Select the correct COM port.
 - Choose the appropriate upload settings.
 
-### 6️⃣ Upload the Code
+### 6. Upload the Code
 
-Click **Upload** and wait for the compilation and upload process to finish.
+Click **Upload** in Arduino IDE and wait for the compilation and upload process to complete.
 
-### 7️⃣ Start Scanning
+### 7. Start Scanning
 
-Open Serial Monitor to observe angle and distance readings.
+Open the Serial Monitor to view angle and distance readings.
 
-Your OLED display will show the radar visualization.
+The OLED display will show the radar visualization as the sensor scans its surroundings.
 
 ## ⚙️ Project Configuration
 
 | Parameter | Value |
 |---|---|
-| Controller | ESP32 |
+| Microcontroller | ESP32 |
 | Scanning Angle | 0°–180° |
-| Maximum Detection Distance | 15 cm |
 | Minimum Detection Distance | 2.5 cm |
+| Maximum Detection Distance | 15 cm |
 | Scanning Step | 2° |
 | Display | SSD1306 128×64 |
 | Communication | I2C |
-| Sensor | HC-SR04 |
+| Ultrasonic Sensor | HC-SR04 |
+| Programming Language | C++ |
 
 ## 🧠 How It Works
 
 The system follows a continuous scanning process:
 
-1. The ESP32 controls the servo motor.
-2. The servo rotates the ultrasonic sensor.
-3. The HC-SR04 measures the distance to nearby objects.
-4. The ESP32 processes the distance and angle.
-5. The OLED displays detected positions.
-6. The process repeats continuously.
+1. The ESP32 initializes the sensor, servo motor, and OLED display.
+2. The servo moves the ultrasonic sensor to the current scanning angle.
+3. The HC-SR04 sends an ultrasonic pulse and receives its echo.
+4. The ESP32 calculates the distance using the echo duration.
+5. The distance is checked against the configured detection range.
+6. The OLED displays the detected object at the corresponding angle.
+7. The servo continues scanning and reverses direction at the endpoint.
 
 ### 🔄 System Architecture
 
-This flowchart illustrates how the different hardware components interact.
-
 ```mermaid
 flowchart TD
-    A([Power ON]) --> B[ESP32 Initializes]
-    B --> C[Initialize OLED Display]
-    C --> D[Initialize Servo Motor]
-    D --> E[Initialize Ultrasonic Sensor]
+    A([Power ON]) --> B[ESP32 Initialization]
+    B --> C[Initialize OLED]
+    C --> D[Initialize Servo]
+    D --> E[Initialize HC-SR04]
     E --> F[Start Radar Scanning]
 
-    F --> G[Servo Rotates Sensor]
-    G --> H[HC-SR04 Sends Ultrasonic Pulse]
+    F --> G[Move Servo]
+    G --> H[Send Ultrasonic Pulse]
     H --> I[Measure Echo Duration]
     I --> J[Calculate Distance]
 
-    J --> K{Object Within 2.5–15 cm?}
+    J --> K{Object Within Range?}
     K -->|Yes| L[Store Angle and Distance]
-    K -->|No| M[Mark No Detection]
+    K -->|No| M[No Detection]
 
-    L --> N[Update OLED Radar]
+    L --> N[Update OLED]
     M --> N
-    N --> O{Scan Complete?}
+    N --> O{Reached Endpoint?}
 
     O -->|No| G
-    O -->|Yes| P[Reverse Servo Direction]
+    O -->|Yes| P[Reverse Direction]
     P --> G
 ```
 
 ### 📡 Radar Scanning Flowchart
 
-This diagram explains the servo movement and continuous scanning process.
-
 ```mermaid
 flowchart TD
-    A([Start]) --> B[Set Angle = 0°]
+    A([Start]) --> B[Set Initial Angle]
     B --> C[Move Servo to Current Angle]
     C --> D[Read Ultrasonic Sensor]
     D --> E[Calculate Distance]
     E --> F{Valid Detection?}
 
-    F -->|Yes| G[Save Distance at Current Angle]
-    F -->|No| H[Save No Detection]
+    F -->|Yes| G[Save Angle and Distance]
+    F -->|No| H[Mark No Detection]
 
-    G --> I[Update OLED Display]
+    G --> I[Update OLED]
     H --> I
 
-    I --> J{Angle Reached Endpoint?}
-    J -->|No| K[Increase or Decrease Angle by 2°]
+    I --> J{Reached Endpoint?}
+    J -->|No| K[Change Angle by 2°]
     K --> C
 
-    J -->|Yes| L[Reverse Scanning Direction]
+    J -->|Yes| L[Reverse Servo Direction]
     L --> C
 ```
 
 ### 🎯 Object Detection Logic
 
-The ultrasonic sensor measures the distance and determines whether an object is within the configured detection range.
+The system checks whether the measured distance falls within the configured detection range.
 
 ```mermaid
 flowchart TD
@@ -209,17 +211,14 @@ flowchart TD
     C -->|No| E[No Object Detected]
 
     D --> F[Save Angle and Distance]
-    E --> G[Save No Detection]
+    E --> G[Mark No Detection]
 
-    F --> H[Update OLED Radar]
+    F --> H[Update OLED]
     G --> H
-
     H --> I([Continue Scanning])
 ```
 
-### 🔌 Hardware Interaction Flowchart
-
-This diagram represents the connections and communication between the major components.
+### 🔌 Hardware Interaction
 
 ```mermaid
 flowchart LR
@@ -232,36 +231,46 @@ flowchart LR
 
 ## 📂 Project Structure
 
+The repository is organized as follows:
+
 ```text
 IoT-Radar-System/
+│
+├── docs/
+│
+├── imgs/
+│   └── radar video.mp4
 │
 ├── src/
 │   └── IoT_Radar_System.ino
 │
-├── docs/
-│   └── WIRING.md
-│
-├── README.md
+├── .gitignore
 ├── LICENSE
-└── .gitignore
+└── README.md
 ```
+
+- **docs/** – Project documentation.
+- **imgs/** – Project media and demonstration video.
+- **src/** – Main Arduino source code.
+- **LICENSE** – MIT License information.
+- **README.md** – Project overview and instructions.
 
 ## 🔧 Troubleshooting
 
 | Problem | Possible Solution |
 |---|---|
-| OLED not displaying | Check SDA, SCL and I2C address |
-| Servo not moving | Check external power and common ground |
-| Incorrect distance | Check sensor connections and positioning |
-| ESP32 restarting | Check power supply stability |
-| Upload error | Verify board and COM port |
-| Unstable readings | Check wiring and sensor alignment |
+| OLED not displaying | Check SDA, SCL, power, and I2C address. |
+| Servo not moving | Check external power and common ground. |
+| Incorrect distance | Check sensor connections and positioning. |
+| ESP32 restarting | Check power supply stability. |
+| Upload error | Verify board selection and COM port. |
+| Unstable readings | Check wiring and sensor alignment. |
 
 ## 🔮 Future Improvements
 
 - [ ] Add a web-based radar interface.
 - [ ] Introduce Wi-Fi connectivity.
-- [ ] Add object tracking.
+- [ ] Implement object tracking.
 - [ ] Improve radar visualization.
 - [ ] Increase detection range.
 - [ ] Add data logging.
@@ -269,7 +278,7 @@ IoT-Radar-System/
 
 ## 🤝 Contributing
 
-Contributions are welcome!
+Contributions and suggestions are welcome!
 
 1. Fork this repository.
 2. Create a new branch.
@@ -283,11 +292,9 @@ This project is licensed under the **MIT License**.
 
 See the `LICENSE` file for more information.
 
-## 👨‍💻 Author
+## 👨‍💻 Authors
 
-**Jay Agarwal**
-
-**Shivam**
+**Jay Agarwal** · **Shivam**
 
 ---
 
@@ -296,5 +303,5 @@ See the `LICENSE` file for more information.
 </p>
 
 <p align="center">
-  Made with ❤️ using ESP32 and Arduino
+  Built with ❤️ using ESP32 and Arduino.
 </p>
