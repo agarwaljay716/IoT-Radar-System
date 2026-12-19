@@ -144,11 +144,11 @@ Built with curiosity, electronics, and code by:
 <table>
   <tr>
     <td align="center" width="50%">
-      <strong>Shivam</strong><br>
+      <strong>Jay Agarwal</strong><br>
       <sub>Contributor</sub>
     </td>
     <td align="center" width="50%">
-      <strong>Jay Agarwal</strong><br>
+      <strong>Shivam</strong><br>
       <sub>Contributor</sub>
     </td>
   </tr>
