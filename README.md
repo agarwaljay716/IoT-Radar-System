@@ -285,8 +285,9 @@ See the `LICENSE` file for more information.
 
 ## 👨‍💻 Author
 
--Jay Agarwal
--Shivam
+**Jay Agarwal**
+
+**Shivam**
 
 ---
 
