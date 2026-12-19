@@ -215,11 +215,10 @@ This project is licensed under the **MIT License**.
 
 See the `LICENSE` file for more information.
 
-## 👨‍💻 Author
+## 👨‍💻 Contributors
 
-**Your Name**
-
-GitHub: agarwaljay716
+- Jay Agarwal
+- Shivam Kumar
 
 ---
 
